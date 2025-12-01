@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.title }} - EduVolve{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1>{{ course.title }}</h1>
+  <p><strong>Instructor:</strong> {{ course.instructor.username }}</p>
+  <p>{{ course.description }}</p>
+
+  {% if is_instructor %}
+    <a href="{% url 'lesson_add' course.id %}" class="btn btn-success mb-4">Add Lesson</a>
+  {% endif %}
+
+
+  <h3>Lessons</h3>
+  {% if lessons %}
+    <ul class="list-group">
+      {% for lesson in lessons %}
+        <li class="list-group-item">
+          <a href="{% url 'lesson_detail' lesson.id %}">{{ lesson.order }}. {{ lesson.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No lessons added yet.</p>
+  {% endif %}
+
+
+  {% comment %} {% if request.user.role == 'student' %}
+    {% if not lessons and not is_instructor %}
+      <p>This course has no lessons yet.</p>
+    {% endif %}
+    
+    {% if not request.user.enrollment_set.filter(course=course).exists %}
+      <a href="{% url 'enroll_in_course' course.id %}" class="btn btn-success mb-3">
+        Enroll in this course
+      </a>
+    {% else %}
+      <p class="text-success">You are enrolled in this course.</p>
+    {% endif %}
+  {% endif %} {% endcomment %}
+  {% if request.user.role == 'student' %}
+    {% if not is_enrolled %}
+      <a href="{% url 'enroll_in_course' course.id %}" class="btn btn-success mb-3">
+        Enroll in this course
+      </a>
+    {% else %}
+      <p class="text-success">You are enrolled in this course.</p>
+    {% endif %}
+  {% endif %}
+
+</div>
+{% endblock %}

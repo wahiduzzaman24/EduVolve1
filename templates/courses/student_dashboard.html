@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard - EduVolve{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1>Your Enrolled Courses and Lessons</h1>
+
+  {% if enrollments %}
+    {% for enrollment in enrollments %}
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3><a href="{% url 'course_detail' enrollment.course.id %}">{{ enrollment.course.title }}</a></h3>
+          <small>Enrolled on {{ enrollment.enrolled_at|date:"M d, Y" }}</small>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% if enrollment.course.lessons.all %}
+            {% for lesson in enrollment.course.lessons.all %}
+              <li class="list-group-item">
+                <a href="{% url 'lesson_detail' lesson.id %}">{{ lesson.order }}. {{ lesson.title }}</a>
+              </li>
+            {% endfor %}
+          {% else %}
+            <li class="list-group-item text-muted">No lessons added yet.</li>
+          {% endif %}
+        </ul>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>You have not enrolled in any courses yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

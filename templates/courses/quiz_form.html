@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - EduVolve{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1>{{ title }} for {{ course.title }}</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {% if formset %}
+      <h3>Questions</h3>
+      {{ formset.management_form }}
+      <table class="table">
+        {% for form in formset %}
+          <tr>
+            <td>{{ form.text.label_tag }} {{ form.text }}</td>
+            <td>{{ form.order.label_tag }} {{ form.order }}</td>
+            <td>{{ form.DELETE }}</td>
+          </tr>
+          {% if form.instance.pk %}
+                <tr>
+                    <td colspan="3">
+                        <a href="{% url 'choice_manage' form.instance.id %}" class="btn btn-sm btn-info">
+                            Manage Choices
+                        </a>
+                    </td>
+                </tr>
+            {% endif %}
+        {% endfor %}
+      </table>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{% url 'instructor_courses' %}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

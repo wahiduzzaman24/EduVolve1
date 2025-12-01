@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - EduVolve{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1>{{ title }}</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ formset.management_form }}
+    <table class="table">
+      {% for form in formset %}
+      <tr>
+        <td>{{ form.text.label_tag }} {{ form.text }}</td>
+        <td>{{ form.is_correct.label_tag }} {{ form.is_correct }}</td>
+        <td>{{ form.DELETE }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <button type="submit" class="btn btn-primary">Save Choices</button>
+    <a href="{% url 'quiz_edit' quiz.id %}" class="btn btn-secondary ms-2">Back to Quiz</a>
+  </form>
+</div>
+{% endblock %}
